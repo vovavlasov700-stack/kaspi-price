@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kaspi_catalog date="2026-12-13T15:04:57" xmlns="kaspiShopping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="kaspiShopping http://kaspi.kz/kaspishopping.xsd">
+  <company>ИП ВЛАСОВ</company>
+  <merchantid>30424944</merchantid>
+  <offers>
+    <offer sku="115847283_436270530">
+      <model>AULA SC580 черный</model>
+      <brand>AULA</brand>
+      <availabilities>
+        <availability available="yes" storeId="PP2" preOrder="3" stockCount="1"/>
+      </availabilities>
+      <price>7387</price>
+    </offer>
+    <offer sku="788565402">
+      <model>Дозатор для зубной пасты</model>
+      <availabilities>
+        <availability available="yes" storeId="PP2" preOrder="3" stockCount="1"/>
+      </availabilities>
+      <price>8500</price>
+    </offer>
+    <offer sku="113655264_188058719">
+      <model>AULA SC580 белый</model>
+      <brand>AULA</brand>
+      <availabilities>
+        <availability available="yes" storeId="PP2" preOrder="3" stockCount="3"/>
+      </availabilities>
+      <price>7284</price>
+    </offer>
+    <offer sku="904631406">
+      <model>Воздуходувка</model>
+      <availabilities>
+        <availability available="yes" storeId="PP2" preOrder="3" stockCount="3"/>
+      </availabilities>
+      <price>14799</price>
+    </offer>
+    <offer sku="122704603_872772824">
+      <model>KZ1-CZXCQBJT 0.2 л черный</model>
+      <availabilities>
+        <availability available="yes" storeId="PP2" preOrder="3" stockCount="1"/>
+      </availabilities>
+      <price>6493</price>
+    </offer>
+    <offer sku="111063641_893632235">
+      <model>Блендер портативный Hm-03 голубой</model>
+      <availabilities>
+        <availability available="yes" storeId="PP2" preOrder="3" stockCount="3"/>
+      </availabilities>
+      <price>2489</price>
+    </offer>
+    <offer sku="571519838">
+      <model>Блендер портативный Hm-03 фиолетовый</model>
+      <availabilities>
+        <availability available="no" storeId="PP2" preOrder="3" stockCount="0"/>
+      </availabilities>
+      <price>2491</price>
+    </offer>
+    <offer sku="151734953_883934984">
+      <model>Блендер портативный HM-03 зеленый</model>
+      <availabilities>
+        <availability available="yes" storeId="PP2" preOrder="3" stockCount="3"/>
+      </availabilities>
+      <price>2500</price>
+    </offer>
+    <offer sku="107032148_098801968">
+      <model>Термокружка 0.5 л TB черный</model>
+      <availabilities>
+        <availability available="yes" storeId="PP2" preOrder="3" stockCount="3"/>
+      </availabilities>
+      <price>3499</price>
+    </offer>
+    <offer sku="180518749_755168076">
+      <model>Термобутылка Классический термос 0.5 л черный</model>
+      <availabilities>
+        <availability available="yes" storeId="PP2" preOrder="3" stockCount="2"/>
+      </availabilities>
+      <price>4499</price>
+    </offer>
+  </offers>
+</kaspi_catalog>
