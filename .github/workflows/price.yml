@@ -1,0 +1,63 @@
+name: Прайс-лист для Kaspi
+
+# Каждые 15 минут берёт свежий прайс-лист со страницы в «таблица каспи»
+# (адрес с ключом лежит в секрете PRICE_URL) и публикует его как
+# site/price.xml на GitHub Pages. Kaspi забирает файл оттуда сам.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: price
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Скачать свежий прайс-лист
+        env:
+          PRICE_URL: ${{ secrets.PRICE_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${PRICE_URL:-}" ]; then echo "Нет секрета PRICE_URL"; exit 1; fi
+          # -L: Google отдаёт файл через переадресацию, curl её проходит
+          curl -fsSL --retry 3 --max-time 90 "$PRICE_URL" -o new.xml
+          if ! grep -q '<kaspi_catalog' new.xml || ! grep -q '</kaspi_catalog>' new.xml || ! grep -q '<offer ' new.xml; then
+            echo "Пришёл не прайс-лист, оставляю прежний файл"; exit 1
+          fi
+          if [ -f site/price.xml ] && cmp -s new.xml site/price.xml; then
+            echo "Без изменений"; echo "CHANGED=no" >> "$GITHUB_ENV"
+          else
+            mv new.xml site/price.xml; echo "CHANGED=yes" >> "$GITHUB_ENV"
+          fi
+          rm -f new.xml
+
+      - name: Сохранить в репозитории
+        if: env.CHANGED == 'yes'
+        run: |
+          git config user.name "kaspi-price bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/price.xml
+          git commit -m "Обновил прайс-лист"
+          git push
+
+      - name: Подготовить сайт
+        if: env.CHANGED == 'yes' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Опубликовать на GitHub Pages
+        if: env.CHANGED == 'yes' || github.event_name == 'workflow_dispatch'
+        uses: actions/deploy-pages@v4
