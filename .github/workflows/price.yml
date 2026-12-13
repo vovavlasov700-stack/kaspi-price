@@ -5,7 +5,7 @@ name: Прайс-лист для Kaspi
 # site/price.xml на GitHub Pages. Kaspi забирает файл оттуда сам.
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '5,20,35,50 * * * *'
   workflow_dispatch:
 
 permissions:
