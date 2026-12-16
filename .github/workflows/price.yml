@@ -48,16 +48,28 @@ jobs:
         run: |
           git config user.name "kaspi-price bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp site/price.xml "$RUNNER_TEMP/price.xml"
           git add site/price.xml
           git commit -m "Обновил прайс-лист"
-          git push
+          # Два запуска подряд (после «Сохранить» и после автоподбора) могут толкнуть одновременно:
+          # тогда берём свежий main и кладём наш файл поверх, а не падаем.
+          for i in 1 2 3; do
+            git push && exit 0
+            git fetch origin main
+            git reset --hard origin/main
+            cp "$RUNNER_TEMP/price.xml" site/price.xml
+            git add site/price.xml
+            git diff --cached --quiet && exit 0
+            git commit -m "Обновил прайс-лист"
+          done
+          exit 1
 
+      # Публикуем всегда: если прошлая публикация на Pages сорвалась (сбой у GitHub),
+      # файл в репозитории уже новый, и без этого Kaspi так и читал бы старый.
       - name: Подготовить сайт
-        if: env.CHANGED == 'yes' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
       - name: Опубликовать на GitHub Pages
-        if: env.CHANGED == 'yes' || github.event_name == 'workflow_dispatch'
         uses: actions/deploy-pages@v4
